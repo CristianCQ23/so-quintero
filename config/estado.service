@@ -1,0 +1,34 @@
+[Unit]
+Description=Pagina de estado del servidor
+After=network.target
+
+[Service]
+User=estado
+Group=estado
+ExecStart=/usr/bin/python3 -m http.server 8080 --directory /opt/estado
+Restart=always
+RestartSec=2
+
+# Endurecimiento: el servicio corre con los minimos privilegios
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+RestrictAddressFamilies=AF_INET AF_INET6
+RestrictNamespaces=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+LockPersonality=true
+SystemCallArchitectures=native
+CapabilityBoundingSet=
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
