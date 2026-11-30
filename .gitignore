@@ -1,0 +1,6 @@
+*.pem
+id_*
+*.key
+*.tar
+*.bak
+.env
