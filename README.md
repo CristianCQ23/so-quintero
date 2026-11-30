@@ -73,3 +73,12 @@ Prueba hecha en esta VM: se borra un archivo de `/srv/proyecto` y se recupera de
 Resultado: `diff` no muestra diferencias (los permisos son idénticos) y el contenido sigue siendo `informe de prueba`.
 
 Cada carpeta de `/srv/respaldos` tiene la fecha y hora en que se hizo la copia, así que para otra restauración se elige la instantánea que se necesite.
+
+## Requisitos previos
+Antes de ejecutar los scripts, la VM debe tener esto:
+
+- **Sistema operativo:** Ubuntu 26.04 LTS (`cat /etc/os-release`).
+- **Docker:** paquete `docker.io` de los repositorios de Ubuntu (versión `29.1.3-0ubuntu4.1`): `sudo apt install -y docker.io`. `scripts/contenedor.sh` descarga la imagen `python:3-alpine` con `docker pull`.
+- **Actualizaciones automáticas:** paquete `unattended-upgrades` (`2.12ubuntu9`): `sudo apt install -y unattended-upgrades`. Se comprueba con `systemctl is-enabled unattended-upgrades` → `enabled`.
+- **Volumen de respaldos:** el volumen LVM `datos/respaldos` (1 GB, ext4) ya existía del curso y se monta en `/srv/respaldos` con la línea de `/etc/fstab`: `UUID=ee77c7db-6149-45eb-bf4f-8f5dda7dd1ad /srv/respaldos ext4 defaults,nodev,nosuid,noexec 0 2`. Si se reconstruye en otra VM, el UUID cambia: se obtiene con `sudo blkid`.
+- **Herramienta de auditoría:** `lynis` (se usa en la sección Hardening).
