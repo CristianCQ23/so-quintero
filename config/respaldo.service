@@ -1,0 +1,6 @@
+[Unit]
+Description=Respaldo de /srv/proyecto con instantaneas
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/respaldo.sh
